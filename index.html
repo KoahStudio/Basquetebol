@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infográfico - Basquetebol</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Header Animado */
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            position: relative;
+            background: linear-gradient(180deg, rgba(255,140,0,0.1) 0%, transparent 100%);
+        }
+
+        .header h1 {
+            font-size: 4em;
+            background: linear-gradient(45deg, #ff8c00, #ffa500, #ff6b35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite alternate;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(255, 140, 0, 0.5)); }
+            to { filter: drop-shadow(0 0 30px rgba(255, 140, 0, 0.8)); }
+        }
+
+        .basketball-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 30px;
+            background: linear-gradient(135deg, #ff8c00, #ff6b35);
+            border-radius: 50%;
+            position: relative;
+            animation: bounce 2s infinite;
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.5);
+        }
+
+        .basketball-icon::before,
+        .basketball-icon::after {
+            content: '';
+            position: absolute;
+            background: #1a1a2e;
+            height: 2px;
+            width: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .basketball-icon::after {
+            width: 2px;
+            height: 100%;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Cards */
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(255, 140, 0, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 140, 0, 0.1) 0%, transparent 70%);
+            transform: rotate(45deg);
+            transition: all 0.5s;
+            opacity: 0;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #ff8c00;
+            box-shadow: 0 20px 40px rgba(255, 140, 0, 0.3);
+        }
+
+        .card-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ff8c00, #ff6b35);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            box-shadow: 0 5px 15px rgba(255, 140, 0, 0.4);
+        }
+
+        .card h2 {
+            color: #ffa500;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .card-content {
+            line-height: 1.8;
+            color: #e0e0e0;
+        }
+
+        .card-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .card-content li {
+            margin: 15px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .card-content li::before {
+            content: '🏀';
+            position: absolute;
+            left: 0;
+            animation: spin 3s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Quadra */
+        .court-container {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(255, 140, 0, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .court {
+            width: 100%;
+            max-width: 600px;
+            height: 350px;
+            background: linear-gradient(90deg, #2d4a1f 0%, #3a5f2a 50%, #2d4a1f 100%);
+            border: 3px solid #fff;
+            margin: 20px auto;
+            position: relative;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .court::before, .court::after {
+            content: '';
+            position: absolute;
+            border: 2px solid #fff;
+        }
+
+        .court::before {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .court::after {
+            width: 2px;
+            height: 100%;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+        }
+
+        .hoop {
+            width: 60px;
+            height: 60px;
+            border: 3px solid #ff8c00;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 20px rgba(255, 140, 0, 0.6);
+        }
+
+        .hoop.left { left: 20px; }
+        .hoop.right { right: 20px; }
+
+        /* Posições */
+        .positions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .position-item {
+            background: rgba(255, 140, 0, 0.1);
+            border: 1px solid rgba(255, 140, 0, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .position-item:hover {
+            background: rgba(255, 140, 0, 0.2);
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 140, 0, 0.3);
+        }
+
+        .position-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ff8c00;
+            margin-bottom: 10px;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #ff8c00, #ff6b35);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin: 30px 0;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .timeline-item:nth-child(odd) { text-align: right; padding-right: 52%; }
+        .timeline-item:nth-child(even) { text-align: left; padding-left: 52%; }
+
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff8c00;
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px rgba(255, 140, 0, 0.6);
+        }
+
+        .timeline-content {
+            background: rgba(255, 140, 0, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 140, 0, 0.3);
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .timeline-content:hover {
+            background: rgba(255, 140, 0, 0.2);
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Regras */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .rule-card {
+            background: linear-gradient(135deg, rgba(255, 140, 0, 0.1), rgba(255, 140, 0, 0.05));
+            border-left: 4px solid #ff8c00;
+            padding: 20px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .rule-card:hover {
+            transform: translateX(10px);
+            box-shadow: -10px 10px 30px rgba(255, 140, 0, 0.2);
+        }
+
+        .rule-number {
+            display: inline-block;
+            background: #ff8c00;
+            color: #1a1a2e;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 2px solid rgba(255, 140, 0, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 2.5em; }
+            .section-grid { grid-template-columns: 1fr; }
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                text-align: left;
+                padding-left: 60px;
+                padding-right: 20px;
+            }
+            .timeline::before { left: 20px; }
+            .timeline-dot { left: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="basketball-icon"></div>
+        <h1>Basquetebol</h1>
+        <p style="font-size: 1.2em; color: #ffa500;">O Esporte da Velocidade e Estratégia</p>
+    </div>
+
+    <div class="container">
+        <!-- Objetivos do Jogo -->
+        <div class="section-grid">
+            <div class="card">
+                <h2><span class="card-number">1</span> Objetivos do Jogo</h2>
+                <div class="card-content">
+                    <ul>
+                        <li>Marcar pontos arremessando a bola na cesta adversária</li>
+                        <li>Cestas valem 1, 2 ou 3 pontos dependendo da posição</li>
+                        <li>Impedir que o adversário marque pontos</li>
+                        <li>Vence a equipe com mais pontos ao final do tempo</li>
+                        <li>Desenvolver trabalho em equipe e estratégia</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Relatos Históricos -->
+            <div class="card">
+                <h2><span class="card-number">2</span> Relatos Históricos</h2>
+                <div class="card-content">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <strong>1891</strong> - Criado por James Naismith em Massachusetts, EUA
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <strong>1892</strong> - Primeiro jogo oficial com 9 jogadores de cada lado
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <strong>1936</strong> - Estreia nas Olimpíadas de Berlim
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-content">
+                                <strong>1946</strong> - Fundação da NBA
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Basquetebol no Brasil -->
+        <div class="card">
+            <h2><span class="card-number">3</span> Basquetebol no Brasil</h2>
+            <div class="card-content">
+                <ul>
+                    <li><strong>1896:</strong> Chegada do esporte ao Brasil através de Augusto Shaw</li>
+                    <li><strong>1912:</strong> Primeiro torneio oficial no Rio de Janeiro</li>
+                    <li><strong>1933:</strong> Fundação da Federação Brasileira de Basketball</li>
+                    <li><strong>Conquistas:</strong> 5 títulos mundiais masculinos e 1 feminino</li>
+                    <li><strong>NBB:</strong> Principal liga nacional desde 2008</li>
+                    <li><strong>Ídolos:</strong> Oscar Schmidt, Hortência, Magic Paula, Marcelinho Machado</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Fundamentos do Jogo -->
+        <div class="section-grid">
+            <div class="card">
+                <h2><span class="card-number">4</span> Fundamentos do Jogo</h2>
+                <div class="card-content">
+                    <ul>
+                        <li><strong>Drible:</strong> Controle da bola quicando no chão</li>
+                        <li><strong>Passe:</strong> Transferência da bola entre jogadores</li>
+                        <li><strong>Arremesso:</strong> Lançamento da bola à cesta</li>
+                        <li><strong>Rebote:</strong> Recuperação da bola após arremesso</li>
+                        <li><strong>Defesa:</strong> Marcação e bloqueio de jogadas</li>
+                        <li><strong>Bandeja:</strong> Arremesso próximo à cesta em movimento</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Posições dos Jogadores -->
+            <div class="card">
+                <h2><span class="card-number">5</span> Posições dos Jogadores</h2>
+                <div class="card-content">
+                    <div class="positions-grid">
+                        <div class="position-item">
+                            <div class="position-number">1</div>
+                            <strong>Armador (PG)</strong>
+                            <p>Organiza as jogadas</p>
+                        </div>
+                        <div class="position-item">
+                            <div class="position-number">2</div>
+                            <strong>Ala-Armador (SG)</strong>
+                            <p>Pontuador principal</p>
+                        </div>
+                        <div class="position-item">
+                            <div class="position-number">3</div>
+                            <strong>Ala (SF)</strong>
+                            <p>Versátil e ágil</p>
+                        </div>
+                        <div class="position-item">
+                            <div class="position-number">4</div>
+                            <strong>Ala-Pivô (PF)</strong>
+                            <p>Força e rebote</p>
+                        </div>
+                        <div class="position-item">
+                            <div class="position-number">5</div>
+                            <strong>Pivô (C)</strong>
+                            <p>Proteção do garrafão</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- A Quadra de Jogo -->
+        <div class="court-container">
+            <h2><span class="card-number">6</span> A Quadra de Jogo</h2>
+            <div class="court">
+                <div class="hoop left"></div>
+                <div class="hoop right"></div>
+            </div>
+            <div class="card-content">
+                <ul>
+                    <li><strong>Dimensões:</strong> 28m x 15m (padrão FIBA)</li>
+                    <li><strong>Cesta:</strong> 3,05m de altura do solo</li>
+                    <li><strong>Linha de 3 pontos:</strong> 6,75m da cesta (FIBA)</li>
+                    <li><strong>Garrafão:</strong> Área restritiva próxima à cesta</li>
+                    <li><strong>Linha de lance livre:</strong> 4,60m da linha de fundo</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Regras Fundamentais -->
+        <div class="card">
+            <h2><span class="card-number">7</span> Regras Fundamentais</h2>
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <span class="rule-number">⏱️</span>
+                    <strong>Tempo de Jogo</strong>
+                    <p>4 quartos de 10 minutos (FIBA) ou 12 minutos (NBA)</p>
+                </div>
+                <div class="rule-card">
+                    <span class="rule-number">24</span>
+                    <strong>Relógio de Arremesso</strong>
+                    <p>24 segundos para arremessar (FIBA/NBA)</p>
+                </div>
+                <div class="rule-card">
+                    <span class="rule-number">5</span>
+                    <strong>Faltas Pessoais</strong>
+                    <p>Limite de 5 faltas por jogador (FIBA)</p>
+                </div>
+                <div class="rule-card">
+                    <span class="rule-number">3</span>
+                    <strong>Regra dos 3 Segundos</strong>
+                    <p>Máximo no garrafão adversário</p>
+                </div>
+                <div class="rule-card">
+                    <span class="rule-number">8</span>
+                    <strong>Regra dos 8 Segundos</strong>
+                    <p>Para cruzar o meio da quadra</p>
+                </div>
+                <div class="rule-card">
+                    <span class="rule-number">🚫</span>
+                    <strong>Violações</strong>
+                    <p>Andar com a bola, dois dribles, invasão</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p style="color: #ffa500; font-size: 1.1em;">🏀 Basquetebol - Mais que um esporte, uma paixão! 🏀</p>
+        <p style="margin-top: 10px; opacity: 0.7;">Infográfico Interativo © 2024</p>
+    </div>
+</body>
+</html>
